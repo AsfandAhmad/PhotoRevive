@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Large / generated artifacts
+video_lesson/build/
+ReviveAl/Dataset/
+ReviveAl/datasets/
+ReviveAl/outputs/
+ReviveAl/checkpoints/
+ReviveAl/logs/
+*.pth
+*.pt
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
