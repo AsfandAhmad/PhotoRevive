@@ -1,0 +1,10 @@
+# Runtime packages for the Docker image (torch and torchvision are installed separately).
+numpy
+pillow
+pillow-heif
+opencv-python-headless
+pyyaml
+fastapi>=0.115
+uvicorn>=0.30
+python-multipart>=0.0.18
+spandrel>=0.4.2

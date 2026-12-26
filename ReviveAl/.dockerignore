@@ -1,0 +1,11 @@
+*
+!src/
+!api/
+!third_party/
+!scripts/download_pretrained.py
+!configs/
+!web/
+web/node_modules/
+web/dist/
+!requirements-docker.txt
+**/__pycache__/

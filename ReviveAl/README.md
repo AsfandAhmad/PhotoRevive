@@ -84,21 +84,13 @@ We also compare our own variants: **A** Pix2Pix, **B** latent with the local bra
 
 ### 5. A web app, logging and tests
 
-The Streamlit app has three tabs:
+The web app (`web/` + `api/`) has six pages: **Restore** (one-click or manual settings, crop, damage-mask brush, zoomable before/after slider, optional face restoration, upscaling and colour), **Compare** engines on one photo, **Batch** (up to 20 photos as a ZIP), **Scan** a print with the camera, **Results** and **About**.
 
-- **Old Photo Restoration**
-  - *Single photo:* upload, crop, rotate or flip, touch up the damage mask with a brush, restore, compare with a zoomable before/after slider, and download as PNG or JPEG.
-  - *Compare engines:* run several engines on the same photo and mask, with timings.
-  - *Batch:* up to 20 photos at once, downloaded as one ZIP.
-  - *History:* your last 8 results in the current session.
-- **Results:** the saved evaluation tables and figures.
-- **About and Limitations.**
-
-It accepts common image formats up to 25 MB (HEIC needs `pip install pillow-heif`). AI engines work at up to 512 px on the long side. Engines without weights are hidden. Settings can be saved and loaded as JSON.
+It accepts common image formats up to 25 MB. AI engines work at up to 512 px on the long side. Engines without weights are hidden. Photos stay in memory and are deleted after one hour.
 
 Logging is set up in one place, `src/logging_config.py`. It writes rotating files to `logs/`, masks secrets, e-mail addresses and your home folder, and the app never logs uploaded file names or image content. You can change it in `configs/base.yaml` or with `PHOTOREVIVE_LOG_*` environment variables, for example `PHOTOREVIVE_LOG_LEVEL=DEBUG`.
 
-The project has 328 tests.
+The project has 387 tests.
 
 ---
 
@@ -144,6 +136,8 @@ Full analysis: [docs/REPORT.md](docs/REPORT.md). Final report: [Revive_AI_Projec
 ---
 
 ## Getting Started
+
+> **Web app:** to run the installable web app (React + FastAPI) see [docs/WEB_APP.md](docs/WEB_APP.md). Model licences: [docs/MODEL_LICENSES.md](docs/MODEL_LICENSES.md).
 
 ### Installation
 
@@ -195,10 +189,10 @@ python -m pytest tests -q
 ### Run the web app
 
 ```bash
-streamlit run Streamlit_Frontend.py
+docker compose up --build        # http://localhost:8000
 ```
 
-By default the server only listens on `localhost`. To open it from another device, remove `server.address` in `.streamlit/config.toml`.
+Without Docker, and for publishing it: [docs/WEB_APP.md](docs/WEB_APP.md).
 
 ### User study
 
@@ -212,13 +206,9 @@ python -m src.eval.user_study tabulate                                  # summar
 ## Project Structure
 
 ```
-Streamlit_Frontend.py      web app entry point
-app/                       web app UI
-  common.py                shared state and sidebar
-  restore_tab.py           restoration tab
-  info_tabs.py             results and about tabs
-  components.py            bridge to the JavaScript widgets
-  static/                  compare_viewer.js, mask_editor.js
+web/                       web app interface (React)
+api/                       web app server (FastAPI)
+third_party/               DDColor network definition (Apache-2.0)
 src/
   data/                    datasets
   degrade/                 synthetic damage and defect masks
@@ -234,7 +224,6 @@ src/
 scripts/                   data prep, test sets, training runs, evaluation, report figures
 tests/                     pytest suite
 configs/                   base.yaml, real_photos.csv
-.streamlit/config.toml     theme and server settings
 docs/REPORT.md             full implementation report
 GEN_AI_Implementation/     step-by-step plan, one README per step
 CONTRACT.md                shared interfaces between modules

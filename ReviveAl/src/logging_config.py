@@ -1,4 +1,4 @@
-"""Central logging configuration. Entry points (scripts, training scripts, the Streamlit app) call
+"""Central logging configuration. Entry points (scripts, training scripts, the web API) call
 ``setup_logging(component)`` once; every other module only does ``logger = logging.getLogger(__name__)``.
 
 What it sets up
@@ -42,7 +42,7 @@ DATE_FORMAT = "%Y-%m-%d %H:%M:%S"
 DEFAULTS = {"level": "INFO", "console_level": None, "dir": "logs", "max_mb": 5, "backups": 5, "console": True,
             "third_party_level": "WARNING"}
 NOISY_LOGGERS = ("PIL", "matplotlib", "urllib3", "asyncio", "numba", "tornado", "watchdog", "fsspec", "h5py",
-                 "torch", "streamlit", "filelock")
+                 "torch", "filelock")
 _MARK = "_photorevive_handler"
 _lock = threading.Lock()
 
@@ -141,7 +141,7 @@ def _tag(handler: logging.Handler) -> logging.Handler:
 
 
 def setup_logging(component: str = "app", level=None, log_dir=None, console=None) -> logging.Logger:
-    """Configure logging for this process. Safe to call again (Streamlit reruns, tests): it replaces the
+    """Configure logging for this process. Safe to call again (reloads, tests): it replaces the
     handlers it installed earlier instead of adding duplicates. Returns the root logger."""
     s = resolve_settings(level, log_dir, console)
     name = _safe_name(component)

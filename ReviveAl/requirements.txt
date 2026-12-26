@@ -13,4 +13,3 @@ tqdm
 pytest
 bm3d
 bm4d
-streamlit

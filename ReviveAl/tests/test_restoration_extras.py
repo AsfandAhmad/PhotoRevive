@@ -214,16 +214,6 @@ def test_error_advice(message, word):
     assert word.lower() in error_advice(message).lower()
 
 
-def test_mask_data_url_is_checked():
-    from app.components import data_url, url_bytes
-    url = data_url(np.zeros((8, 8), np.uint8), ".png")
-    assert url_bytes(url)[:4] == b"\x89PNG"
-    for bad in ("data:text/html;base64,AAAA", "http://x/y.png", None, "data:image/png;base64,@@@",
-                "data:image/png;base64," + "A" * 13_000_000):
-        with pytest.raises(ValueError):
-            url_bytes(bad)
-
-
 CFG = load_config()
 
 

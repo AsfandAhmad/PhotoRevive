@@ -1,5 +1,5 @@
 {
-  "include": ["src", "scripts", "tests"],
+  "include": ["src", "api", "scripts", "tests"],
   "typeCheckingMode": "off",
   "reportMissingImports": "warning",
   "reportUndefinedVariable": "error"

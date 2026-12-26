@@ -1,4 +1,4 @@
-"""Old-photo restoration service used by Streamlit_Frontend.py. No Streamlit imports here.
+"""Old-photo restoration service used by the web API (api/). No web framework imports here.
 
 Pipeline (each step optional, driven by RestoreOptions):
   validate upload -> fit to working size -> damage mask -> restoration engine -> denoise

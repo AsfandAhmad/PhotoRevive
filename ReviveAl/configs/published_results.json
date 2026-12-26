@@ -1,0 +1,24 @@
+{
+  "source": "docs/REPORT.md, sections 4.1, 4.5 and 4.7. 100 synthetic test images, one training run per model.",
+  "tables": [
+    {"title": "Standard synthetic test set", "note": "Random mix of defects on 100 DIV2K images.",
+     "rows": [
+      {"method": "Damaged input", "psnr": 21.33, "ssim": 0.677, "lpips": 0.402, "fid": 147.8},
+      {"method": "Pix2Pix", "psnr": 24.11, "ssim": 0.769, "lpips": 0.238, "fid": 104.0},
+      {"method": "BM3D + Telea (true masks)", "psnr": 23.29, "ssim": 0.696, "lpips": 0.372, "fid": 153.6},
+      {"method": "Latent C", "psnr": 19.94, "ssim": 0.628, "lpips": 0.314, "fid": 177.0, "highlight": true},
+      {"method": "Deep Image Prior", "psnr": 20.04, "ssim": 0.589, "lpips": 0.522, "fid": 205.2},
+      {"method": "Latent B, local only", "psnr": 19.47, "ssim": 0.619, "lpips": 0.322, "fid": 179.3},
+      {"method": "Latent D, no mask fusion", "psnr": 19.70, "ssim": 0.629, "lpips": 0.311, "fid": 177.1}]},
+    {"title": "Heavier damage", "note": "All four defects on every one of the same 100 images.",
+     "rows": [
+      {"method": "Damaged input", "psnr": 18.74, "ssim": 0.624, "lpips": 0.501, "fid": 179.4},
+      {"method": "Pix2Pix", "psnr": 22.50, "ssim": 0.714, "lpips": 0.316, "fid": 128.8},
+      {"method": "BM3D + Telea (true masks)", "psnr": 20.89, "ssim": 0.605, "lpips": 0.480, "fid": 196.2},
+      {"method": "Latent C", "psnr": 19.00, "ssim": 0.594, "lpips": 0.360, "fid": 187.2, "highlight": true},
+      {"method": "Deep Image Prior", "psnr": 18.06, "ssim": 0.532, "lpips": 0.595, "fid": 224.2},
+      {"method": "Latent B, local only", "psnr": 18.10, "ssim": 0.583, "lpips": 0.368, "fid": 192.5},
+      {"method": "Latent D, no mask fusion", "psnr": 18.45, "ssim": 0.592, "lpips": 0.357, "fid": 187.7}]}
+  ],
+  "detector": {"f1": 0.69, "iou": 0.53, "note": "Threshold 0.3, chosen on the same images, so slightly optimistic."}
+}

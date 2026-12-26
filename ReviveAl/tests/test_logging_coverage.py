@@ -5,8 +5,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
-FILES = sorted([*ROOT.glob("src/**/*.py"), *ROOT.glob("scripts/*.py"), *ROOT.glob("app/*.py"),
-                ROOT / "Streamlit_Frontend.py"])
+FILES = sorted([*ROOT.glob("src/**/*.py"), *ROOT.glob("scripts/*.py"), *ROOT.glob("api/*.py")])
 FILES = [f for f in FILES if "__pycache__" not in f.parts]
 
 # Pure tensor math with no I/O and no decisions worth recording; logging inside would only add hot-path overhead.
@@ -47,7 +46,7 @@ def test_modules_with_code_define_a_logger(path):
 def test_entry_points_configure_logging(path):
     tree = _tree(path)
     has_main = any(isinstance(n, ast.FunctionDef) and n.name == "main" for n in tree.body)
-    if path.name == "Streamlit_Frontend.py" or has_main:
+    if has_main:
         assert "setup_logging(" in path.read_text(encoding="utf-8"), "entry point does not call setup_logging"
     else:  # library modules must not configure logging themselves
         assert "setup_logging(" not in path.read_text(encoding="utf-8") or _rel(path) == "src/logging_config.py"
@@ -62,8 +61,8 @@ def test_no_silent_exception_handlers(path):
     assert not bad, f"except block that only does `pass` at lines {bad}"
 
 
-@pytest.mark.parametrize("path", [ROOT / "src/restoration_service.py", ROOT / "Streamlit_Frontend.py",
-                                  *sorted(ROOT.glob("app/*.py"))], ids=_rel)
+@pytest.mark.parametrize("path", [ROOT / "src/restoration_service.py",
+                                  *sorted(ROOT.glob("api/*.py"))], ids=_rel)
 def test_upload_file_names_are_never_logged(path):
     leaks = []
     for n in ast.walk(_tree(path)):

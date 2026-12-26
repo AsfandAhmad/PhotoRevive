@@ -1,0 +1,21 @@
+{
+  "name": "PhotoRevive",
+  "short_name": "PhotoRevive",
+  "description": "Restore old, scratched and faded photos.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0e1a18",
+  "theme_color": "#0e1a18",
+  "categories": ["photo", "utilities"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Restore a photo", "url": "/" },
+    { "name": "Scan a print", "url": "/scan" }
+  ]
+}

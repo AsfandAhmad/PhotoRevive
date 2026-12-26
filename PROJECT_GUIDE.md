@@ -45,7 +45,7 @@ This file explains the whole project in one place: the problem, the architecture
   3. Train a **mapping network T** that converts a "damaged" latent into a "clean" latent, using synthetic pairs only.
   4. Restore: `restored = G_Y( T( E_X(photo) ) )`.
 - **Scratches and holes** get special treatment: a **scratch detector** (U-Net) predicts a defect mask, and T has a **global branch** with a **partial nonlocal block**, a mask-aware attention layer that fills damaged areas using information from undamaged areas anywhere in the image.
-- **What we built:** everything from scratch. That covers the degradation generator, Pix2Pix baseline, both VAEs, latent discriminator, mapping network, partial nonlocal block, scratch detector, DIP and BM3D baselines, the full metric suite, user-study tooling, a Streamlit web app, central logging and **328 automated tests**.
+- **What we built:** everything from scratch. That covers the degradation generator, Pix2Pix baseline, both VAEs, latent discriminator, mapping network, partial nonlocal block, scratch detector, DIP and BM3D baselines, the full metric suite, user-study tooling, a web app (React + FastAPI), central logging and **387 automated tests**.
 - **Honest headline result:** the pipeline works end to end, and the **global branch measurably helps** (+0.5 to +1.15 dB). However, **our latent model does not beat the simpler Pix2Pix baseline**, mainly because our VAE2 was undertrained (10 epochs vs. the paper's 100+). We also had **no real old-photo dataset**, so real-photo generalization is unmeasured.
 
 ---
@@ -561,15 +561,15 @@ Qualitatively, the latent models **removed the sepia and fading** that the stand
 
 ## 15. Web application
 
-**Run:** `cd ReviveAl && streamlit run Streamlit_Frontend.py` (localhost only by default).
+**Run:** `cd ReviveAl && docker compose up --build`, then open http://localhost:8000. Details: [ReviveAl/docs/WEB_APP.md](ReviveAl/docs/WEB_APP.md). (The project report shows the first version of the interface, built with Streamlit.)
 
-![Web app UI](Report/figures/app_ui.png)
+![Web app UI](docs/screenshots/restore.jpg)
 
 ### 15.1 Structure
 
-- `Streamlit_Frontend.py`: a small entry point
-- `app/`: UI only (`common.py` sidebar and state, `restore_tab.py`, `info_tabs.py`, `components.py`, plus JS widgets `static/compare_viewer.js` and `static/mask_editor.js`)
-- `src/restoration_service.py`: **all logic, no Streamlit code**, so it is testable in isolation
+- `web/`: the interface (React, TypeScript, Tailwind), installable as an app
+- `api/`: the server (FastAPI): uploads, background jobs with live progress, cancel, one-hour deletion, rate limits
+- `src/restoration_service.py`: **all restoration logic, no web code**, so it is testable in isolation
 
 ### 15.2 Engines
 
@@ -597,13 +597,13 @@ validate upload (by content; ~15 formats, ≤25 MB, EXIF rotation, 16-bit, anima
 
 ### 15.4 Features
 
-Single photo · zoomable before/after slider · **mask editor** (brush add/erase, undo, reset) · compare engines side by side with timings · batch (≤ 20 files → ZIP) · session history (last 8) · Results tab · About & Limitations tab · settings export/import as JSON · light and dark theme · friendly out-of-memory message.
+One-click restore · zoomable before/after slider · **mask editor** (brush add/erase, undo, reset) · crop/rotate/flip · compare engines side by side with timings · batch (≤ 20 files → ZIP) · phone scan (crop, straighten, deglare) · optional face restoration, upscaling and colorization with pretrained models by other authors · live progress with cancel and retry · thumbs up/down · installable (PWA) · Results and About pages.
 
 ---
 
 ## 16. Engineering: logging, tests, reproducibility
 
-- **Tests: 328** (`python -m pytest tests -q`). They cover:
+- **Tests: 387** (`python -m pytest tests -q`). They cover:
   - degradation determinism, dataset splits and no overlap
   - VAE, mapping, Pix2Pix and detector shapes, plus overfit sanity tests
   - **the partial nonlocal block against an explicit-loop implementation of eq. 7–9**
@@ -652,7 +652,7 @@ python scripts/make_report_assets.py          # figures + tables → outputs/rep
 
 # 4. Tests and app
 python -m pytest tests -q
-streamlit run Streamlit_Frontend.py
+docker compose up --build
 ```
 
 > ⚠️ **Demo check before the evaluation:** `checkpoints/` is git-ignored and **empty in this clone**. Without the `.pth` files the app only shows the *Classical* and *Enhance only* engines. Copy the trained weights (`vae1.pth`, `vae2.pth`, `map_full.pth`, `map_local.pth`, `map_nofuse.pth`, `pix2pix.pth`, `scratch_unet.pth`) from the training machine into `ReviveAl/checkpoints/` before demoing.
@@ -667,8 +667,8 @@ GEN_AI_Project/
 ├── Report/                        report drafts (6-page, 8-page, long), build scripts, figures
 │   └── figures/                   architecture.jpg, app_ui.png, real_world_result.png, code_*.png
 └── ReviveAl/                      the code repository
-    ├── Streamlit_Frontend.py      web app entry
-    ├── app/                       web UI (tabs, sidebar, JS widgets)
+    ├── web/                       web app interface (React)
+    ├── api/                       web app server (FastAPI)
     ├── src/
     │   ├── degrade/degrade.py     synthetic damage + masks
     │   ├── data/datasets.py       PairedDataset, RealDataset, FixedTestSet
@@ -686,7 +686,7 @@ GEN_AI_Project/
     │   ├── restoration_service.py all web-app logic
     │   └── logging_config.py      central logging
     ├── scripts/                   data prep, test sets, run_*.sh, eval, report assets, vae_roundtrip
-    ├── tests/                     328 pytest tests
+    ├── tests/                     387 pytest tests
     ├── configs/base.yaml          seed, sizes, lr, loss weights, logging
     ├── docs/REPORT.md             full implementation report
     ├── GEN_AI_Implementation/     step-by-step plan (step_01 … step_10)
