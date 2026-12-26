@@ -15,7 +15,7 @@
     { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
-    { "name": "Restore a photo", "url": "/" },
+    { "name": "Restore a photo", "url": "/restore" },
     { "name": "Scan a print", "url": "/scan" }
   ]
 }

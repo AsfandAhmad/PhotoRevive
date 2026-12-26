@@ -63,6 +63,10 @@ The app hides whatever is not installed. Running without Docker, HTTPS and all s
   <img src="docs/screenshots/phone-tools.jpg" width="260" alt="Tools panel on a phone">
 </p>
 
+The app opens on a simple home screen that leads straight to Restore:
+
+<p align="center"><img src="docs/screenshots/dashboard.jpg" width="420" alt="Home screen with a neon dragon"></p>
+
 **Privacy:** photos stay in the server's memory and are deleted after one hour, or at once when you ask. File names and image content are never logged.
 
 ## How it works
